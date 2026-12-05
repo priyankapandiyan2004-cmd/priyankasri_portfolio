@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Eye, FileText, Mail, X } from 'lucide-react'
 import Icon from './Icon.jsx'
+import TiltCard from '../TiltCard.jsx'
 import { profile } from '../../data/portfolio.js'
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -39,14 +40,19 @@ export default function CertificationsPanel({ door }) {
 
       <div className="dx-cert-grid">
         {certifications.map((cert, index) => (
-          <motion.button
+          <TiltCard
+            as="button"
             type="button"
             className={`dx-cert-card${cert.file ? ' has-file' : ''}`}
             key={cert.title}
+            style={{ '--tilt-accent': '#f0b87a' }}
+            max={11}
+            scale={1.03}
+            lift={-10}
             onClick={() => setPreview(cert)}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.58 + index * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.58 + index * 0.06, duration: 0.6 }}
             aria-label={`Preview ${cert.title}`}
           >
             <span className="dx-cert-art" aria-hidden="true">
@@ -66,7 +72,7 @@ export default function CertificationsPanel({ door }) {
                 <Eye size={13} /> {cert.file ? 'Preview file' : 'View record'}
               </span>
             </span>
-          </motion.button>
+          </TiltCard>
         ))}
       </div>
 

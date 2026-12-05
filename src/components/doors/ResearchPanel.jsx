@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, FileText, Mail, X } from 'lucide-react'
+import { ArrowUpRight, FileText, X } from 'lucide-react'
 import Icon from './Icon.jsx'
+import TiltCard from '../TiltCard.jsx'
+import ResearchShowcase from '../showcase/ResearchShowcase.jsx'
+import { ProsthesisDiagram } from '../showcase/ResearchScene.jsx'
 import { profile } from '../../data/portfolio.js'
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -11,6 +14,7 @@ export default function ResearchPanel({ door }) {
   const works = research.works || []
   const featured = works.find((work) => work.featured) || works[0]
   const [paperOpen, setPaperOpen] = useState(false)
+  const [activeWork, setActiveWork] = useState(null)
   const closeRef = useRef(null)
 
   useEffect(() => {
@@ -71,32 +75,67 @@ export default function ResearchPanel({ door }) {
       </div>
 
       <div className="research-works">
-        {works.map((work, index) => (
-          <motion.article
-            className={`research-work is-${work.tone}${work.featured ? ' is-featured' : ''}`}
-            key={work.id}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.72 + index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="research-work-head">
-              <span className="research-work-index mono">0{index + 1}</span>
-              <span className="research-work-icon" aria-hidden="true">
-                <Icon name={work.icon} size={24} strokeWidth={1.6} />
+        {works.map((work, index) => {
+          const open = () => setActiveWork(work)
+          return (
+            <TiltCard
+              as="article"
+              className={`research-work is-${work.tone}${work.featured ? ' is-featured' : ''} is-clickable`}
+              key={work.id}
+              style={{
+                '--tilt-accent': work.featured ? '#f3d9b0' : work.tone === 'teal' ? '#5fd4d8' : '#e8a7c3',
+              }}
+              max={9}
+              scale={1.018}
+              lift={-8}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.72 + index * 0.1, duration: 0.6 }}
+              onClick={(event) => {
+                if (event.target.closest('button, a')) return
+                open()
+              }}
+              onKeyDown={(event) => {
+                if (event.target.closest('button, a')) return
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  open()
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open the expanded visual for ${work.title}`}
+            >
+              <span className="research-work-glow" aria-hidden="true" />
+              <div className="research-work-head">
+                <span className="research-work-index mono">0{index + 1}</span>
+                <span className="research-work-icon" aria-hidden="true">
+                  <Icon name={work.icon} size={24} strokeWidth={1.6} />
+                </span>
+              </div>
+              <span className="research-work-badge mono">{work.badge}</span>
+              <h4 className="research-work-title">{work.title}</h4>
+              <p className="research-work-focus mono">{work.focus}</p>
+              <p className="research-work-summary">{work.summary}</p>
+              <span className="research-work-status mono">{work.status}</span>
+              <span className="research-work-open mono">
+                Open visual <ArrowUpRight size={13} />
               </span>
-            </div>
-            <span className="research-work-badge mono">{work.badge}</span>
-            <h4 className="research-work-title">{work.title}</h4>
-            <p className="research-work-focus mono">{work.focus}</p>
-            <p className="research-work-summary">{work.summary}</p>
-            <span className="research-work-status mono">{work.status}</span>
-            {work.featured && research.paper && (
-              <button type="button" className="research-work-link" onClick={() => setPaperOpen(true)}>
-                Preview manuscript <ArrowUpRight size={14} />
-              </button>
-            )}
-          </motion.article>
-        ))}
+              {work.featured && research.paper && (
+                <button
+                  type="button"
+                  className="research-work-link"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    setPaperOpen(true)
+                  }}
+                >
+                  Preview manuscript <ArrowUpRight size={14} />
+                </button>
+              )}
+            </TiltCard>
+          )
+        })}
       </div>
 
       <div className="research-inputs">
@@ -195,157 +234,12 @@ export default function ResearchPanel({ door }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <AnimatePresence>
+        {activeWork && (
+          <ResearchShowcase work={activeWork} research={research} onClose={() => setActiveWork(null)} />
+        )}
+      </AnimatePresence>
     </div>
-  )
-}
-
-function ProsthesisDiagram() {
-  const sensors = [
-    { x: 194, y: 139, label: 'PRESSURE', delay: '0s' },
-    { x: 246, y: 160, label: 'TEMP', delay: '0.8s' },
-    { x: 208, y: 196, label: 'HUMIDITY', delay: '1.6s' },
-    { x: 252, y: 219, label: 'USAGE', delay: '2.4s' },
-    { x: 196, y: 246, label: 'SYMPTOMS', delay: '3.2s' },
-  ]
-
-  return (
-    <svg
-      className="prosthesis-svg"
-      viewBox="0 0 460 360"
-      role="img"
-      aria-label="Illustration of a lower-limb prosthesis with pressure, temperature, humidity and usage sensors feeding an explainable AI model"
-    >
-      <defs>
-        <linearGradient id="prosthesis-limb" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#3a2b5e" />
-          <stop offset="55%" stopColor="#241b3d" />
-          <stop offset="100%" stopColor="#161225" />
-        </linearGradient>
-        <linearGradient id="prosthesis-metal" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#9fb4cc" />
-          <stop offset="50%" stopColor="#5d6d81" />
-          <stop offset="100%" stopColor="#313b48" />
-        </linearGradient>
-        <linearGradient id="prosthesis-accent" x1="0" x2="1">
-          <stop offset="0%" stopColor="#c084fc" />
-          <stop offset="100%" stopColor="#4cc9ff" />
-        </linearGradient>
-        <radialGradient id="prosthesis-halo" cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.32" />
-          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <rect x="1" y="1" width="458" height="358" rx="18" fill="#0a0914" stroke="#2b2240" />
-      <rect x="1" y="1" width="458" height="358" rx="18" fill="url(#prosthesis-halo)" />
-      <g stroke="#221b36" strokeWidth="1">
-        {Array.from({ length: 9 }, (_, i) => (
-          <line key={`v${i}`} x1={20 + i * 52} y1="18" x2={20 + i * 52} y2="342" />
-        ))}
-        {Array.from({ length: 7 }, (_, i) => (
-          <line key={`h${i}`} x1="18" y1={24 + i * 50} x2="442" y2={24 + i * 50} />
-        ))}
-      </g>
-
-      <text x="24" y="34" fill="#7e7398" fontSize="8" fontFamily="JetBrains Mono, monospace" letterSpacing="2">
-        RESIDUAL LIMB / SOCKET
-      </text>
-      <text x="332" y="34" fill="#7e7398" fontSize="8" fontFamily="JetBrains Mono, monospace" letterSpacing="2">
-        EXPLAINABLE AI
-      </text>
-
-      <path
-        d="M172 62 C168 96 154 112 160 150 C163 172 176 184 178 210 L178 312 L206 312 L206 214 C210 190 230 178 236 152 C242 120 226 96 224 62 Z"
-        fill="url(#prosthesis-limb)"
-        stroke="#5b4a86"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M160 150 C178 160 222 160 236 152"
-        fill="none"
-        stroke="#7c6aa8"
-        strokeWidth="1.2"
-        strokeDasharray="4 4"
-      />
-      <text x="158" y="128" fill="#9c8fc0" fontSize="7.5" fontFamily="JetBrains Mono, monospace">
-        SOCKET
-      </text>
-
-      <path d="M186 260 L186 332" stroke="url(#prosthesis-metal)" strokeWidth="7" strokeLinecap="round" />
-      <path d="M186 332 L212 332" stroke="url(#prosthesis-metal)" strokeWidth="8" strokeLinecap="round" />
-      <path d="M186 300 L206 300" stroke="#4a5666" strokeWidth="3" />
-      <rect x="181" y="256" width="10" height="10" rx="2" fill="#5d6d81" />
-
-      {sensors.map((sensor, index) => (
-        <g key={sensor.label}>
-          <circle
-            className="sensor-ring"
-            cx={sensor.x}
-            cy={sensor.y}
-            r="11"
-            fill="none"
-            stroke="url(#prosthesis-accent)"
-            strokeWidth="1.2"
-            style={{ animationDelay: sensor.delay }}
-          />
-          <circle className="sensor-node" cx={sensor.x} cy={sensor.y} r="3.4" fill="#7af0ff" style={{ animationDelay: sensor.delay }} />
-          <circle cx={sensor.x} cy={sensor.y} r="7" fill="none" stroke="#4cc9ff" strokeOpacity="0.35" />
-          <path
-            d={`M${sensor.x + 10} ${sensor.y} C ${sensor.x + 46} ${sensor.y}, 292 ${120 + index * 34}, 314 ${140 + index * 28}`}
-            fill="none"
-            stroke="#7c5db8"
-            strokeWidth="1"
-            strokeDasharray="3 5"
-            opacity="0.75"
-          />
-          <text
-            x={index % 2 === 0 ? 36 : 36}
-            y={132 + index * 28}
-            fill="#8f82ab"
-            fontSize="7"
-            fontFamily="JetBrains Mono, monospace"
-            letterSpacing="0.8"
-          >
-            {sensor.label}
-          </text>
-        </g>
-      ))}
-
-      <rect x="314" y="102" width="118" height="158" rx="12" fill="#100d1d" stroke="#4c3b74" />
-      <rect x="314" y="102" width="118" height="158" rx="12" fill="url(#prosthesis-halo)" />
-      <text x="328" y="124" fill="#c9b8ee" fontSize="9" fontFamily="JetBrains Mono, monospace" letterSpacing="1.5">
-        SHAP / RISK
-      </text>
-      <line x1="328" y1="134" x2="418" y2="134" stroke="#3b2f58" />
-      {[
-        { y: 150, w: 62, label: 'LOW', color: '#34d8a0' },
-        { y: 178, w: 82, label: 'MOD', color: '#ffd27a' },
-        { y: 206, w: 44, label: 'HIGH', color: '#c084fc' },
-      ].map((bar) => (
-        <g key={bar.label}>
-          <text x="328" y={bar.y + 6} fill="#7e7398" fontSize="6.5" fontFamily="JetBrains Mono, monospace">
-            {bar.label}
-          </text>
-          <rect x="356" y={bar.y} width="62" height="7" rx="3.5" fill="#241d38" />
-          <rect
-            className="xai-bar"
-            x="356"
-            y={bar.y}
-            width={bar.w}
-            height="7"
-            rx="3.5"
-            fill={bar.color}
-            opacity="0.85"
-            style={{ animationDelay: `${bar.y / 180}s` }}
-          />
-        </g>
-      ))}
-      <text x="328" y="240" fill="#7e7398" fontSize="6.5" fontFamily="JetBrains Mono, monospace">
-        WHY THIS PREDICTION?
-      </text>
-      <circle cx="402" cy="236" r="2.4" fill="#7af0ff">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite" />
-      </circle>
-    </svg>
   )
 }

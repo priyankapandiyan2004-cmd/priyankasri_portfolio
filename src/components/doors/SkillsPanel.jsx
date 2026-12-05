@@ -1,8 +1,13 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import Icon from './Icon.jsx'
+import TiltCard from '../TiltCard.jsx'
+import SkillDetail from '../showcase/SkillDetail.jsx'
 
 export default function SkillsPanel({ door }) {
   const groups = door.panel.skills
+  const [activeGroup, setActiveGroup] = useState(null)
 
   return (
     <div className="dx-skills">
@@ -14,14 +19,24 @@ export default function SkillsPanel({ door }) {
 
       <div className="dx-skill-grid">
         {groups.map((group, index) => (
-          <motion.article
+          <TiltCard
+            as="button"
+            type="button"
             className="dx-skill-card"
             key={group.title}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.58 + index * 0.055, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ '--tilt-accent': door.accent }}
+            max={10}
+            scale={1.025}
+            lift={-9}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.58 + index * 0.055, duration: 0.6 }}
+            onClick={() => setActiveGroup(group)}
+            aria-haspopup="dialog"
+            aria-label={`Open ${group.title} skill details`}
           >
             <span className="dx-skill-card-scan" aria-hidden="true" />
+            <span className="dx-card-glare" aria-hidden="true" />
             <div className="dx-skill-card-head">
               <span className="dx-skill-card-icon">
                 <Icon name={group.icon} size={20} strokeWidth={1.6} />
@@ -35,7 +50,10 @@ export default function SkillsPanel({ door }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </motion.article>
+            <span className="dx-skill-open mono">
+              View details <ArrowUpRight size={13} />
+            </span>
+          </TiltCard>
         ))}
       </div>
 
@@ -51,6 +69,10 @@ export default function SkillsPanel({ door }) {
           readable code and interfaces that explain themselves.
         </p>
       </motion.div>
+
+      <AnimatePresence>
+        {activeGroup && <SkillDetail group={activeGroup} onClose={() => setActiveGroup(null)} />}
+      </AnimatePresence>
     </div>
   )
 }

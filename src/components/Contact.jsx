@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, DoorOpen, Mail, Send } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx'
 import SectionHead, { Reveal } from './SectionHead.jsx'
+import TiltCard from './TiltCard.jsx'
 import { profile } from '../data/portfolio.js'
 
 export default function Contact() {
@@ -66,7 +67,7 @@ export default function Contact() {
 
         <div className="contact-cards" aria-label="Contact options">
           <Reveal delay={0.1}>
-            <article className="contact-option-card">
+            <TiltCard as="article" className="contact-option-card" style={{ '--tilt-accent': '#b59af5' }} max={10} scale={1.025} lift={-10}>
               <div className="contact-option-top">
                 <span className="contact-option-icon is-linkedin" aria-hidden="true">
                   <LinkedinIcon size={22} />
@@ -81,11 +82,11 @@ export default function Contact() {
                   Open LinkedIn <ArrowUpRight size={15} />
                 </a>
               </div>
-            </article>
+            </TiltCard>
           </Reveal>
 
           <Reveal delay={0.16}>
-            <article className="contact-option-card">
+            <TiltCard as="article" className="contact-option-card" style={{ '--tilt-accent': '#b59af5' }} max={10} scale={1.025} lift={-10}>
               <div className="contact-option-top">
                 <span className="contact-option-icon is-github" aria-hidden="true">
                   <GithubIcon size={22} />
@@ -100,11 +101,11 @@ export default function Contact() {
                   Open GitHub <ArrowUpRight size={15} />
                 </a>
               </div>
-            </article>
+            </TiltCard>
           </Reveal>
 
           <Reveal delay={0.22}>
-            <article className="contact-option-card">
+            <TiltCard as="article" className="contact-option-card" style={{ '--tilt-accent': '#b59af5' }} max={10} scale={1.025} lift={-10}>
               <div className="contact-option-top">
                 <span className="contact-option-icon is-email" aria-hidden="true">
                   <Mail size={22} />
@@ -123,7 +124,7 @@ export default function Contact() {
                   {copied ? 'Copied!' : 'Copy Email'}
                 </button>
               </div>
-            </article>
+            </TiltCard>
           </Reveal>
         </div>
       </div>

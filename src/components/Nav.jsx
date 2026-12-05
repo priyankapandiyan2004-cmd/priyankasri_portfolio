@@ -74,7 +74,7 @@ export default function Nav() {
   return (
     <>
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
-        <a className="brand" href="#top" aria-label="Priyankasri — back to top" onClick={() => setOpen(false)}>
+        <a className="brand" href="#top" aria-label="PS PRIYANKASRI — back to top" onClick={() => setOpen(false)}>
           <span className="brand-mark">PS</span>
           <span className="brand-text">
             PRIYANKA<span>SRI</span>

@@ -1,9 +1,10 @@
-import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Building2, Car, FileText, ScanSearch } from 'lucide-react'
 import SectionHead, { Reveal } from './SectionHead.jsx'
+import TiltCard from './TiltCard.jsx'
+import ProjectShowcase from './showcase/ProjectShowcase.jsx'
 import { profile, projects } from '../data/portfolio.js'
-import useReducedMotion from '../hooks/useReducedMotion.js'
 
 const glyphs = {
   vehicle: Car,
@@ -12,38 +13,37 @@ const glyphs = {
   scan: ScanSearch,
 }
 
-function ProjectCard({ project, index }) {
-  const reducedMotion = useReducedMotion()
-  const cardRef = useRef(null)
-  const rotateX = useMotionValue(0)
-  const rotateY = useMotionValue(0)
-  const springX = useSpring(rotateX, { stiffness: 150, damping: 20 })
-  const springY = useSpring(rotateY, { stiffness: 150, damping: 20 })
+function ProjectCard({ project, index, onOpen }) {
   const Icon = glyphs[project.glyph] || Car
 
-  const handleMove = (event) => {
-    if (reducedMotion || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width - 0.5
-    const py = (event.clientY - rect.top) / rect.height - 0.5
-    rotateY.set(px * 7)
-    rotateX.set(py * -7)
-    cardRef.current.style.setProperty('--mx', `${(px + 0.5) * 100}%`)
-    cardRef.current.style.setProperty('--my', `${(py + 0.5) * 100}%`)
+  const open = () => onOpen(project)
+
+  const handleClick = (event) => {
+    if (event.target.closest('a, button')) return
+    open()
   }
 
-  const reset = () => {
-    rotateX.set(0)
-    rotateY.set(0)
+  const handleKeyDown = (event) => {
+    if (event.target.closest('a, button')) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      open()
+    }
   }
 
   return (
-    <motion.article
-      ref={cardRef}
-      className="project-card"
-      style={{ rotateX: springX, rotateY: springY, '--accent': project.accent }}
-      onPointerMove={handleMove}
-      onPointerLeave={reset}
+    <TiltCard
+      as="article"
+      className="project-card is-clickable"
+      style={{ '--accent': project.accent, '--tilt-accent': project.accent }}
+      max={11}
+      scale={1.025}
+      lift={-10}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open the expanded interactive view for ${project.title}`}
     >
       <div className="project-spotlight" aria-hidden="true" />
       <div className="project-visual" aria-hidden="true">
@@ -72,18 +72,26 @@ function ProjectCard({ project, index }) {
             <span key={tech}>{tech}</span>
           ))}
         </div>
-        <a
-          className="project-link"
-          href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about: ${project.title}`)}`}
-        >
-          Discuss this build <ArrowUpRight size={15} />
-        </a>
+        <div className="project-card-foot">
+          <a
+            className="project-link"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about: ${project.title}`)}`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            Discuss this build <ArrowUpRight size={15} />
+          </a>
+          <span className="project-open-cue mono">
+            Open visual <ArrowUpRight size={13} />
+          </span>
+        </div>
       </div>
-    </motion.article>
+    </TiltCard>
   )
 }
 
 export default function Projects() {
+  const [activeProject, setActiveProject] = useState(null)
+
   return (
     <section className="section projects" id="projects">
       <Reveal>
@@ -98,17 +106,28 @@ export default function Projects() {
       <div className="project-grid">
         {projects.map((project, index) => (
           <Reveal delay={index * 0.08} key={project.title}>
-            <ProjectCard project={project} index={index} />
+            <ProjectCard project={project} index={index} onOpen={setActiveProject} />
           </Reveal>
         ))}
       </div>
 
       <Reveal className="projects-foot" delay={0.1}>
-        <span className="mono">MORE BUILDS IN PROGRESS</span>
+        <span className="mono">CLICK A CARD TO OPEN ITS INTERACTIVE VISUAL</span>
         <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
           Explore GitHub <ArrowUpRight size={15} />
         </a>
       </Reveal>
+
+      <AnimatePresence>
+        {activeProject && (
+          <ProjectShowcase
+            project={activeProject}
+            projects={projects}
+            onClose={() => setActiveProject(null)}
+            onSelect={setActiveProject}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

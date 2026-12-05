@@ -165,13 +165,18 @@ export const experience = [
 ]
 
 export const certifications = [
-  { title: 'Deloitte Data Analytics Job Simulation', issuer: 'Deloitte · Forage' },
-  { title: 'Data Labeling', issuer: 'Forage' },
-  { title: 'Idea Pitching', issuer: "Web Scintillators '25 · Holy Cross College" },
-  { title: 'Domestic IT Helpdesk Attendant', issuer: 'PMKVY · SSC/Q0110' },
-  { title: 'Introduction to MongoDB', issuer: 'MongoDB Certified' },
-  { title: 'Next-Gen AI Seminar', issuer: 'Holy Cross College, 2025' },
-  { title: 'Digital Innovation Summit', issuer: 'Holy Cross College, 2025' },
+  {
+    title: 'Deloitte Data Analytics Job Simulation',
+    issuer: 'Deloitte · Forage',
+    icon: 'chart',
+    file: 'certificates/deloitte-data-analytics.pdf',
+  },
+  { title: 'Data Labeling', issuer: 'Forage', icon: 'tag', file: 'certificates/forage-data-labeling.pdf' },
+  { title: 'Idea Pitching', issuer: "Web Scintillators '25 · Holy Cross College", icon: 'award', file: null },
+  { title: 'Domestic IT Helpdesk Attendant', issuer: 'PMKVY · SSC/Q0110', icon: 'monitor', file: null },
+  { title: 'Introduction to MongoDB', issuer: 'MongoDB Certified', icon: 'database', file: null },
+  { title: 'Next-Gen AI Seminar', issuer: 'Holy Cross College, 2025', icon: 'sparkles', file: null },
+  { title: 'Digital Innovation Summit', issuer: 'Holy Cross College, 2025', icon: 'graduation', file: null },
 ]
 
 export const award = "1st Prize — Idea Pitching, Web Scintillators '25, Holy Cross College"
