@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import SkillGlyph from './SkillGlyph.jsx'
+import SkillEnvironment from './SkillEnvironment.jsx'
 import { getGroupInfo, getItemInfo } from '../../data/skillDetails.js'
 
 export default function SkillDetail({ group, onClose }) {
@@ -55,6 +56,8 @@ export default function SkillDetail({ group, onClose }) {
         </header>
 
         <div className="skill-detail-body">
+          <SkillEnvironment title={group.title} icon={group.icon} detail className="skill-detail-env" />
+
           <ul className="skill-detail-list">
             {group.items.map((item) => {
               const detail = getItemInfo(item)

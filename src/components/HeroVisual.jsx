@@ -246,14 +246,22 @@ export default function HeroVisual() {
             </button>
           </div>
         </div>
-        <span className="ai-voice-note mono" aria-live="polite">
+        <span
+          className="ai-voice-note mono"
+          aria-live="polite"
+          title={introSpeech.voiceName ? `Selected voice: ${introSpeech.voiceName} (${introSpeech.voiceLang})` : undefined}
+        >
           {!introSpeech.supported
             ? 'Voice intro is not supported in this browser'
             : introSpeech.status === 'speaking'
               ? 'Speaking… use Pause or Stop anytime'
               : introSpeech.status === 'paused'
                 ? 'Paused — choose Resume to continue'
-                : 'No autoplay — choose Play to listen'}
+                : introSpeech.hasFemaleVoice
+                  ? `Female voice ready${introSpeech.voiceName ? ` · ${introSpeech.voiceName}` : ''}`
+                  : introSpeech.voiceName
+                    ? `No female voice found — using ${introSpeech.voiceName}`
+                    : 'No female voice found — using the browser default'}
         </span>
       </motion.div>
     </div>

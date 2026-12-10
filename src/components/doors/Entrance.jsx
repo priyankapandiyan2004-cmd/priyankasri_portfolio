@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { entrance } from '../../data/doors.js'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 
@@ -36,7 +36,7 @@ const rise = {
   show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
 }
 
-export default function Entrance({ onEnter, onSkip, onClassic }) {
+export default function Entrance({ onEnter }) {
   const ref = useRef(null)
   const reduced = useReducedMotion()
 
@@ -146,14 +146,12 @@ export default function Entrance({ onEnter, onSkip, onClassic }) {
           <button className="enter-btn" type="button" onClick={onEnter}>
             <span className="enter-btn-sheen" aria-hidden="true" />
             <span className="enter-btn-ring" aria-hidden="true" />
-            <span className="enter-btn-label">Enter My World</span>
+            <span className="enter-btn-label">Enter My Portfolio</span>
             <span className="enter-btn-icon">
               <ArrowRight size={18} />
             </span>
           </button>
-          <button className="entrance-skip" type="button" onClick={onSkip}>
-            Skip to the door hall
-          </button>
+          <span className="entrance-skip entrance-enter-note mono">ENTRANCE → FIVE DOORS</span>
         </motion.div>
 
         <motion.div className="entrance-meta mono" variants={rise}>
@@ -165,9 +163,7 @@ export default function Entrance({ onEnter, onSkip, onClassic }) {
 
       <div className="entrance-foot">
         <span className="mono">DESIGNED &amp; BUILT BY PRIYANKA SRI</span>
-        <button type="button" className="entrance-classic" onClick={onClassic}>
-          View classic portfolio <ArrowUpRight size={14} />
-        </button>
+        <span className="mono entrance-foot-hint">STEP THROUGH THE ENTRANCE TO BEGIN</span>
       </div>
     </motion.section>
   )

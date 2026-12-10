@@ -53,7 +53,7 @@ export default function Education() {
             </div>
             <div>
               <span className="mono">MAJOR PROJECTS</span>
-              <strong>02</strong>
+              <strong>05</strong>
             </div>
             <div>
               <span className="mono">INTERNSHIPS</span>

@@ -4,16 +4,19 @@ import { ArrowUpRight, ExternalLink, Mail } from 'lucide-react'
 import Icon from './Icon.jsx'
 import TiltCard from '../TiltCard.jsx'
 import ProjectShowcase from '../showcase/ProjectShowcase.jsx'
-import { profile } from '../../data/portfolio.js'
+import { profile, projects as portfolioProjects } from '../../data/portfolio.js'
 
 export default function ProjectsPanel({ door }) {
-  const projects = door.panel.projects.map((project) => ({ ...project, accent: door.accent }))
+  const projects = door.panel.projects.map((project) => {
+    const detail = portfolioProjects.find((item) => item.title === project.title) || {}
+    return { ...detail, ...project, accent: door.accent }
+  })
   const [activeProject, setActiveProject] = useState(null)
 
   return (
     <div className="dx-projects">
       <div className="dx-statline mono">
-        <span>04 BUILDS</span>
+        <span>05 BUILDS</span>
         <span>FULL-STACK · WEB · AI</span>
         <span>SELECTED WORK</span>
       </div>

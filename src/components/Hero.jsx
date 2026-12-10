@@ -8,8 +8,8 @@ import useReducedMotion from '../hooks/useReducedMotion.js'
 
 const heroStats = [
   { value: '76%', label: 'MCA score' },
-  { value: '4', label: 'Major projects' },
-  { value: '7', label: 'Certifications' },
+  { value: '5', label: 'Major projects' },
+  { value: '16', label: 'Certifications' },
 ]
 
 const fadeUp = {

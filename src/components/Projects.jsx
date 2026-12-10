@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Building2, Car, FileText, ScanSearch } from 'lucide-react'
+import { ArrowUpRight, Building2, Car, FileText, LayoutDashboard, ScanSearch } from 'lucide-react'
 import SectionHead, { Reveal } from './SectionHead.jsx'
 import TiltCard from './TiltCard.jsx'
 import ProjectShowcase from './showcase/ProjectShowcase.jsx'
@@ -11,6 +11,7 @@ const glyphs = {
   building: Building2,
   file: FileText,
   scan: ScanSearch,
+  portal: LayoutDashboard,
 }
 
 function ProjectCard({ project, index, onOpen }) {
@@ -99,7 +100,7 @@ export default function Projects() {
           eyebrow="Work / Selected"
           title="Projects"
           number="04"
-          meta="Four builds that started with a real problem — from roadside help to AI-assisted document and hiring tools."
+          meta="Five builds that started with a real problem — from roadside help to AI-assisted document, hiring and placement tools."
         />
       </Reveal>
 

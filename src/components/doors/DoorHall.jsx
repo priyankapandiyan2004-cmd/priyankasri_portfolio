@@ -1,8 +1,32 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Download, Mail } from 'lucide-react'
 import Door from './Door.jsx'
 import { doors as allDoors, entrance } from '../../data/doors.js'
 import { profile } from '../../data/portfolio.js'
+
+const HallAtmosphere = lazy(() => import('../three/HallAtmosphere.jsx'))
+
+const resetCamera = (element) => {
+  if (!element) return
+  element.style.setProperty('--cam-x', '0px')
+  element.style.setProperty('--cam-y', '0px')
+  element.style.setProperty('--cam-rx', '0deg')
+  element.style.setProperty('--cam-ry', '0deg')
+}
+
+const handleCamera = (event, reduced) => {
+  if (reduced || event.pointerType !== 'mouse') return
+  const element = event.currentTarget
+  const rect = element.getBoundingClientRect()
+  if (!rect.width || !rect.height) return
+  const x = (event.clientX - rect.left) / rect.width - 0.5
+  const y = (event.clientY - rect.top) / rect.height - 0.5
+  element.style.setProperty('--cam-x', `${x * -30}px`)
+  element.style.setProperty('--cam-y', `${y * -20}px`)
+  element.style.setProperty('--cam-ry', `${x * 5.5}deg`)
+  element.style.setProperty('--cam-rx', `${y * -3.4}deg`)
+}
 
 const DUST = Array.from({ length: 22 }, (_, index) => {
   const a = (index * 97.31) % 100
@@ -25,12 +49,17 @@ export default function DoorHall({ activeDoor, onOpen, onBack, onContact, onClas
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97, filter: 'blur(8px)' }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      onPointerMove={(event) => handleCamera(event, reduced)}
+      onPointerLeave={(event) => resetCamera(event.currentTarget)}
     >
       <div className="hall-env" aria-hidden="true">
         <div className="hall-haze" />
         <div className="hall-glow hall-glow-a" />
         <div className="hall-glow hall-glow-b" />
         <div className="hall-glow hall-glow-c" />
+        <Suspense fallback={null}>
+          <HallAtmosphere reduced={reduced} />
+        </Suspense>
 
         <div className="hall-architecture">
           <div className="hall-wall hall-wall-l" />
@@ -90,13 +119,22 @@ export default function DoorHall({ activeDoor, onOpen, onBack, onContact, onClas
         </div>
 
         <nav className="hall-nav" aria-label="Door experience controls">
+          <a
+            className="hall-nav-link hall-nav-resume"
+            href={`${import.meta.env.BASE_URL}${profile.resume}`}
+            download="Priyanka_Sri_Resume.pdf"
+            aria-label="Download Resume (PDF)"
+          >
+            <Download size={15} />
+            <span>Download Resume</span>
+          </a>
           <button type="button" className="hall-nav-link" onClick={onContact} aria-label="Open contact options">
             <Mail size={15} />
             <span>Contact</span>
           </button>
           <button type="button" className="hall-nav-link" onClick={onClassic}>
             <ArrowUpRight size={15} />
-            <span>Classic site</span>
+            <span>Classical Side</span>
           </button>
           <button type="button" className="hall-nav-link hall-nav-back" onClick={onBack}>
             <ArrowLeft size={15} />

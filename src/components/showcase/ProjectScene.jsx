@@ -6,6 +6,7 @@ const KIND_MAP = {
   fileText: 'doc',
   scan: 'resume',
   scanSearch: 'resume',
+  portal: 'portal',
 }
 
 export function normalizeProjectKind(glyph) {
@@ -16,6 +17,7 @@ export default function ProjectScene({ kind = 'vehicle' }) {
   if (kind === 'estate') return <EstateScene />
   if (kind === 'doc') return <DocScene />
   if (kind === 'resume') return <ResumeScene />
+  if (kind === 'portal') return <PortalScene />
   return <VehicleScene />
 }
 
@@ -455,6 +457,251 @@ function ResumeScene() {
         <text x="382" y="244" fill="#6f7ea8" fontSize="6.3" fontFamily="JetBrains Mono, monospace">
           HUMAN REVIEW REMAINS
         </text>
+      </g>
+    </Frame>
+  )
+}
+
+/* ----------------------------------------------------------------- portal */
+
+function PortalScene() {
+  return (
+    <Frame label="Animated JobSim scene: a student enters a professional training dashboard, moves through aptitude, coding, technical and HR rounds, and reaches a final results report">
+      <defs>
+        <linearGradient id="ps-room" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#081a2e" />
+          <stop offset="100%" stopColor="#040a17" />
+        </linearGradient>
+        <linearGradient id="ps-screen" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor="#0c2440" />
+          <stop offset="100%" stopColor="#081426" />
+        </linearGradient>
+        <linearGradient id="ps-panel" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#0e2744" />
+          <stop offset="100%" stopColor="#0a172a" />
+        </linearGradient>
+        <linearGradient id="ps-beam" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#5cd6f5" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#5cd6f5" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="ps-light" cx="55%" cy="18%" r="78%">
+          <stop offset="0%" stopColor="#5cd6f5" stopOpacity="0.2" />
+          <stop offset="58%" stopColor="#5cd6f5" stopOpacity="0.05" />
+          <stop offset="100%" stopColor="#5cd6f5" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect x="0" y="0" width="560" height="320" rx="18" fill="url(#ps-room)" />
+      <rect x="0" y="0" width="560" height="320" rx="18" fill="url(#ps-light)" />
+      <path d="M152 42 L534 42 L500 6 L186 6 Z" fill="url(#ps-beam)" opacity="0.5" />
+
+      <g opacity="0.6">
+        <path d="M0 232 L560 232 L560 306 L0 306 Z" fill="#061021" />
+        <path
+          d="M30 232 L106 306 M126 232 L166 306 M232 232 L222 306 M332 232 L326 306 M432 232 L382 306 M530 232 L446 306"
+          stroke="#14324f"
+          strokeWidth="1"
+        />
+        <line x1="0" y1="232" x2="560" y2="232" stroke="#1d4a6b" />
+      </g>
+
+      <text x="24" y="32" fill="#5cd6f5" fontSize="8" fontFamily="JetBrains Mono, monospace" letterSpacing="2">
+        JOBSIM / PLACEMENT TRAINING
+      </text>
+      <text x="426" y="32" fill="#6f8fb0" fontSize="8" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+        FOUR ROUNDS
+      </text>
+
+      <g className="ps-student">
+        <ellipse cx="92" cy="290" rx="30" ry="6" fill="#000" opacity="0.42" />
+        <path d="M78 168 Q92 160 106 168 L110 214 L74 214 Z" fill="#1d6b8e" stroke="#5cd6f5" strokeWidth="0.8" />
+        <path d="M78 168 L66 196" stroke="#e8b58f" strokeWidth="6" strokeLinecap="round" />
+        <path d="M106 168 L118 194" stroke="#e8b58f" strokeWidth="6" strokeLinecap="round" />
+        <circle cx="92" cy="152" r="13" fill="#e8b58f" />
+        <path d="M82 147 Q92 132 103 147 Q94 141 82 147" fill="#1b2a44" />
+        <path className="ps-leg-a" d="M82 214 L80 250" stroke="#16344f" strokeWidth="9" strokeLinecap="round" />
+        <path className="ps-leg-b" d="M100 214 L104 250" stroke="#16344f" strokeWidth="9" strokeLinecap="round" />
+        <rect x="72" y="172" width="12" height="26" rx="5" fill="#123a55" stroke="#2f6d8c" strokeWidth="0.8" />
+        <circle cx="92" cy="176" r="2" fill="#5cd6f5" />
+        <text x="58" y="274" fill="#7fa6c4" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+          CANDIDATE
+        </text>
+      </g>
+
+      <g className="ps-camera">
+        <ellipse cx="344" cy="292" rx="196" ry="12" fill="#000" opacity="0.48" />
+
+        <g className="ps-glow" opacity="0.24">
+          <rect x="144" y="34" width="398" height="260" rx="18" fill="none" stroke="#5cd6f5" strokeWidth="1.4" />
+        </g>
+
+        <g className="ps-dash">
+          <rect x="152" y="42" width="382" height="244" rx="14" fill="url(#ps-screen)" stroke="#2f6d8c" strokeWidth="1.2" />
+          <rect x="152" y="42" width="382" height="30" rx="14" fill="#0d2a45" />
+          <rect x="152" y="58" width="382" height="14" fill="#0d2a45" />
+          <circle cx="168" cy="57" r="5" fill="#5cd6f5" />
+          <text x="180" y="60" fill="#dff7ff" fontSize="7" fontFamily="JetBrains Mono, monospace" letterSpacing="1.4">
+            JOBSIM
+          </text>
+          <text x="224" y="60" fill="#7fa6c4" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.1">
+            TRAINING DASHBOARD
+          </text>
+          <circle cx="500" cy="57" r="2.6" fill="#34d8a0" />
+          <text x="508" y="60" fill="#7fa6c4" fontSize="5.6" fontFamily="JetBrains Mono, monospace">
+            4 ROUNDS
+          </text>
+
+          {/* Aptitude */}
+          <g className="ps-panel ps-panel-a">
+            <rect x="166" y="84" width="168" height="82" rx="9" fill="url(#ps-panel)" stroke="#2b5877" />
+            <rect className="ps-focus" x="166" y="84" width="168" height="82" rx="9" fill="none" stroke="#5cd6f5" strokeWidth="1.6" opacity="0.16" />
+            <text x="176" y="98" fill="#7fd8f2" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+              01 / APTITUDE
+            </text>
+            <rect x="176" y="106" width="142" height="2.4" rx="1.2" fill="#33607d" />
+            <rect x="176" y="113" width="104" height="2.4" rx="1.2" fill="#274c66" />
+            <rect className="ps-option" x="176" y="122" width="146" height="8" rx="4" fill="#123a55" opacity="0.35" />
+            <rect className="ps-option" x="176" y="133" width="146" height="8" rx="4" fill="#123a55" opacity="0.35" style={{ animationDelay: '0.12s' }} />
+            <rect className="ps-option" x="176" y="144" width="146" height="8" rx="4" fill="#1b5a70" opacity="0.35" style={{ animationDelay: '0.24s' }} />
+            <g className="ps-check">
+              <circle cx="316" cy="148" r="4" fill="#102e28" stroke="#34d8a0" strokeWidth="1" />
+              <path d="M314 148 L315.8 150 L319 146.5" fill="none" stroke="#34d8a0" strokeWidth="1.1" strokeLinecap="round" />
+            </g>
+          </g>
+
+          {/* Coding */}
+          <g className="ps-panel ps-panel-b">
+            <rect x="348" y="84" width="172" height="82" rx="9" fill="url(#ps-panel)" stroke="#2b5877" />
+            <rect className="ps-focus" x="348" y="84" width="172" height="82" rx="9" fill="none" stroke="#5cd6f5" strokeWidth="1.6" opacity="0.16" />
+            <text x="358" y="98" fill="#7fd8f2" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+              02 / CODING
+            </text>
+            <rect x="358" y="106" width="58" height="2.4" rx="1.2" fill="#33607d" />
+            <rect x="358" y="114" width="84" height="2.4" rx="1.2" fill="#33607d" />
+            <rect x="358" y="122" width="46" height="2.4" rx="1.2" fill="#33607d" />
+            <rect x="358" y="130" width="70" height="2.4" rx="1.2" fill="#33607d" />
+            <rect className="ps-code-line" x="358" y="112" width="28" height="2.4" rx="1.2" fill="#7fd8f2" />
+            <rect className="ps-code-line" x="358" y="128" width="40" height="2.4" rx="1.2" fill="#f0b87a" style={{ animationDelay: '0.12s' }} />
+            <rect className="ps-code-line" x="358" y="136" width="52" height="2.4" rx="1.2" fill="#7fd8f2" style={{ animationDelay: '0.24s' }} />
+            <rect className="ps-cursor" x="412" y="135" width="1.6" height="4" fill="#5cd6f5" />
+            <rect x="486" y="116" width="24" height="9" rx="4.5" fill="#123a55" stroke="#2f6d8c" />
+            <text x="491" y="122.6" fill="#7fd8f2" fontSize="4.4" fontFamily="JetBrains Mono, monospace">
+              RUN
+            </text>
+            <path d="M358 148 L386 148" stroke="#2f6d8c" strokeWidth="1" strokeDasharray="2 2" />
+            <text x="392" y="150" fill="#7fa6c4" fontSize="4.8" fontFamily="JetBrains Mono, monospace">
+              5 PROBLEMS
+            </text>
+          </g>
+
+          {/* Technical */}
+          <g className="ps-panel ps-panel-c">
+            <rect x="166" y="176" width="168" height="82" rx="9" fill="url(#ps-panel)" stroke="#2b5877" />
+            <rect className="ps-focus" x="166" y="176" width="168" height="82" rx="9" fill="none" stroke="#5cd6f5" strokeWidth="1.6" opacity="0.16" />
+            <text x="176" y="190" fill="#7fd8f2" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+              03 / TECHNICAL
+            </text>
+            <rect x="176" y="198" width="96" height="18" rx="6" fill="#123a55" stroke="#2f6d8c" />
+            <rect x="184" y="204" width="76" height="2.4" rx="1.2" fill="#5cd6f5" opacity="0.7" />
+            <rect x="184" y="210" width="56" height="2.4" rx="1.2" fill="#5cd6f5" opacity="0.45" />
+            <rect x="214" y="220" width="110" height="18" rx="6" fill="#0f3348" stroke="#2f6d8c" />
+            <rect x="222" y="226" width="88" height="2.4" rx="1.2" fill="#8fdcf0" opacity="0.65" />
+            <rect x="222" y="232" width="64" height="2.4" rx="1.2" fill="#8fdcf0" opacity="0.45" />
+            <text x="176" y="250" fill="#7fa6c4" fontSize="4.8" fontFamily="JetBrains Mono, monospace">
+              17 WRITTEN QUESTIONS
+            </text>
+          </g>
+
+          {/* HR / Maya */}
+          <g className="ps-panel ps-panel-d">
+            <rect x="348" y="176" width="172" height="82" rx="9" fill="url(#ps-panel)" stroke="#2b5877" />
+            <rect className="ps-focus" x="348" y="176" width="172" height="82" rx="9" fill="none" stroke="#5cd6f5" strokeWidth="1.6" opacity="0.16" />
+            <text x="358" y="190" fill="#7fd8f2" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+              04 / HR INTERVIEW
+            </text>
+            <circle cx="370" cy="214" r="11" fill="#123a55" stroke="#5cd6f5" strokeWidth="0.9" />
+            <circle cx="370" cy="211" r="4" fill="#e8b58f" />
+            <path d="M363 222 Q370 216 377 222" fill="#1d6b8e" />
+            <text x="388" y="209" fill="#dff7ff" fontSize="5.4" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+              MAYA
+            </text>
+            <circle cx="409" cy="207" r="1.8" fill="#34d8a0" />
+            <g fill="#5cd6f5">
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
+                <rect
+                  className="ps-wave"
+                  key={`wave-${index}`}
+                  x={388 + index * 9}
+                  y={220 - (index % 4) * 2}
+                  width="3"
+                  height={10 + (index % 3) * 4}
+                  rx="1.5"
+                  style={{ animationDelay: `${index * 0.08}s` }}
+                />
+              ))}
+            </g>
+            <text x="358" y="250" fill="#7fa6c4" fontSize="4.8" fontFamily="JetBrains Mono, monospace">
+              VOICE / TEXT · 15 QUESTIONS
+            </text>
+          </g>
+
+          <rect x="166" y="266" width="354" height="4" rx="2" fill="#123a55" />
+          <rect className="ps-progress" x="166" y="266" width="354" height="4" rx="2" fill="#5cd6f5" />
+          <text x="166" y="280" fill="#6f8fb0" fontSize="5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+            PROGRESS
+          </text>
+          <text x="486" y="280" fill="#7fd8f2" fontSize="5" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+            READY
+          </text>
+        </g>
+
+        <g className="ps-results">
+          <rect x="198" y="104" width="240" height="148" rx="12" fill="#08182b" stroke="#4fd3f0" strokeWidth="1.2" />
+          <rect x="198" y="104" width="240" height="24" rx="12" fill="#0d2a45" />
+          <rect x="198" y="116" width="240" height="12" fill="#0d2a45" />
+          <text x="214" y="120" fill="#dff7ff" fontSize="6" fontFamily="JetBrains Mono, monospace" letterSpacing="1.2">
+            FINAL PLACEMENT REPORT
+          </text>
+          <circle cx="244" cy="174" r="30" fill="#07131f" stroke="#163a52" strokeWidth="5" />
+          <circle
+            className="ps-score"
+            cx="244"
+            cy="174"
+            r="30"
+            fill="none"
+            stroke="#5cd6f5"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray="188.5"
+            strokeDashoffset="188.5"
+            transform="rotate(-90 244 174)"
+          />
+          <text x="244" y="179" fill="#dff7ff" fontSize="11" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
+            92%
+          </text>
+          <text x="292" y="152" fill="#7fa6c4" fontSize="5.4" fontFamily="JetBrains Mono, monospace" letterSpacing="1">
+            ALL FOUR ROUNDS
+          </text>
+          <text x="292" y="168" fill="#dff7ff" fontSize="6" fontFamily="JetBrains Mono, monospace">
+            APTITUDE ✓
+          </text>
+          <text x="292" y="182" fill="#dff7ff" fontSize="6" fontFamily="JetBrains Mono, monospace">
+            CODING ✓
+          </text>
+          <text x="292" y="196" fill="#dff7ff" fontSize="6" fontFamily="JetBrains Mono, monospace">
+            TECHNICAL ✓
+          </text>
+          <text x="292" y="210" fill="#dff7ff" fontSize="6" fontFamily="JetBrains Mono, monospace">
+            HR INTERVIEW ✓
+          </text>
+          <rect x="214" y="228" width="92" height="10" rx="5" fill="#0f3348" stroke="#34d8a0" />
+          <text x="260" y="235.4" fill="#9fe8d0" fontSize="5.4" fontFamily="JetBrains Mono, monospace" textAnchor="middle" letterSpacing="1">
+            PASS · READY
+          </text>
+          <text x="322" y="236" fill="#7fa6c4" fontSize="4.8" fontFamily="JetBrains Mono, monospace">
+            PDF REPORT
+          </text>
+        </g>
       </g>
     </Frame>
   )

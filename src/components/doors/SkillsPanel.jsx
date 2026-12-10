@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Icon from './Icon.jsx'
 import TiltCard from '../TiltCard.jsx'
 import SkillDetail from '../showcase/SkillDetail.jsx'
+import SkillEnvironment from '../showcase/SkillEnvironment.jsx'
 
 export default function SkillsPanel({ door }) {
   const groups = door.panel.skills
@@ -43,6 +44,7 @@ export default function SkillsPanel({ door }) {
               </span>
               <span className="dx-skill-card-index mono">0{index + 1}</span>
             </div>
+            <SkillEnvironment title={group.title} icon={group.icon} className="dx-skill-env" />
             <h3>{group.title}</h3>
             <p className="dx-skill-card-note">{group.note}</p>
             <ul className="dx-skill-chips">

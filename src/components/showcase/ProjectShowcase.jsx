@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Mail, X } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Mail, X } from 'lucide-react'
+import { GithubIcon } from '../BrandIcons.jsx'
 import ProjectScene, { normalizeProjectKind } from './ProjectScene.jsx'
+import SceneStage from './SceneStage.jsx'
 import { profile } from '../../data/portfolio.js'
 
 export default function ProjectShowcase({ project, projects = [], onClose, onSelect }) {
@@ -26,6 +28,9 @@ export default function ProjectShowcase({ project, projects = [], onClose, onSel
   const nextProject = list.length > 1 ? list[(currentIndex + 1) % list.length] : null
   const stack = project.tech || project.stack || []
   const points = project.points || []
+  const features = project.features || []
+  const objectives = project.objectives || []
+  const screenshots = project.screenshots || []
   const accent = project.accent || '#c4a8ff'
 
   return (
@@ -44,8 +49,8 @@ export default function ProjectShowcase({ project, projects = [], onClose, onSel
 
       <motion.div
         className="doc-modal-card is-wide showcase-card"
-        initial={{ opacity: 0, y: 38, scale: 0.96, rotateX: 4 }}
-        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+        initial={{ opacity: 0, y: 38, scale: 0.96, rotateX: 6, rotateY: -3 }}
+        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0, rotateY: 0 }}
         exit={{ opacity: 0, y: 24, scale: 0.97 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -61,23 +66,74 @@ export default function ProjectShowcase({ project, projects = [], onClose, onSel
         </header>
 
         <div className="showcase-body">
-          <div className="showcase-visual">
+          <SceneStage
+            className="showcase-visual"
+            variant="project"
+            accent={accent}
+            tag={project.tag || 'SELECTED BUILD'}
+            layers={stack.slice(0, 3).map((tech, index) => ({
+              label: tech,
+              pos: ['tl', 'tr', 'br'][index],
+              z: 54 - index * 12,
+            }))}
+          >
             <ProjectScene kind={normalizeProjectKind(project.glyph)} />
-            <span className="showcase-visual-tag mono">{project.tag || 'SELECTED BUILD'}</span>
-          </div>
+          </SceneStage>
 
           <div className="showcase-info">
             <span className="showcase-kicker mono">WHAT IT DOES</span>
             <p className="showcase-summary">{project.summary}</p>
 
+            {project.problem && (
+              <>
+                <span className="showcase-kicker mono">PROBLEM STATEMENT</span>
+                <p className="showcase-summary">{project.problem}</p>
+              </>
+            )}
+
+            {objectives.length > 0 && (
+              <>
+                <span className="showcase-kicker mono">OBJECTIVES</span>
+                <ul className="showcase-points">
+                  {objectives.map((objective) => (
+                    <li key={objective}>{objective}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
             {points.length > 0 && (
               <>
-                <span className="showcase-kicker mono">BUILD NOTES</span>
+                <span className="showcase-kicker mono">{features.length ? 'HIGHLIGHTS' : 'BUILD NOTES'}</span>
                 <ul className="showcase-points">
                   {points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+              </>
+            )}
+
+            {features.length > 0 && (
+              <>
+                <span className="showcase-kicker mono">KEY FEATURES</span>
+                <ul className="showcase-points">
+                  {features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {screenshots.length > 0 && (
+              <>
+                <span className="showcase-kicker mono">SCREENSHOTS</span>
+                <div className="showcase-shots">
+                  {screenshots.map((shot) => (
+                    <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer">
+                      <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+                    </a>
+                  ))}
+                </div>
               </>
             )}
 
@@ -88,7 +144,24 @@ export default function ProjectShowcase({ project, projects = [], onClose, onSel
               ))}
             </ul>
 
+            {project.contribution && (
+              <>
+                <span className="showcase-kicker mono">MY CONTRIBUTION</span>
+                <p className="showcase-summary">{project.contribution}</p>
+              </>
+            )}
+
             <div className="showcase-actions">
+              {project.repo && (
+                <a className="showcase-repo" href={project.repo} target="_blank" rel="noreferrer">
+                  <GithubIcon size={15} /> GitHub repository <ArrowUpRight size={14} />
+                </a>
+              )}
+              {project.demo && (
+                <a className="showcase-repo" href={project.demo} target="_blank" rel="noreferrer">
+                  <ExternalLink size={15} /> Live demo <ArrowUpRight size={14} />
+                </a>
+              )}
               <a
                 className="dx-primary"
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(`Project walkthrough — ${project.title}`)}`}

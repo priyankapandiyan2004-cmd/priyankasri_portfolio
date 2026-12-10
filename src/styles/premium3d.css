@@ -1,0 +1,1526 @@
+/* ==========================================================================
+   PREMIUM 3D — skill environments, certificate gallery and paper previews
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Skill environments — small CSS 3D scenes per discipline
+   -------------------------------------------------------------------------- */
+
+.skill-env {
+  --env-a: #b59af5;
+  --env-b: #5fd4d8;
+  --env-c: #f0b87a;
+  --env-ry: 0deg;
+  --env-rx: 0deg;
+  --env-mx: 50%;
+  --env-my: 50%;
+  position: relative;
+  display: block;
+  height: 94px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--env-a) 24%, transparent);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      60% 70% at var(--env-mx) var(--env-my),
+      color-mix(in srgb, var(--env-b) 16%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--env-a) 12%, transparent), transparent 55%),
+    linear-gradient(160deg, rgba(15, 20, 42, 0.92), rgba(6, 9, 22, 0.96));
+  box-shadow:
+    inset 0 0 40px rgba(3, 6, 18, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  perspective: 620px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+.skill-env::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--env-a) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--env-a) 18%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at 50% 58%, #000 8%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 58%, #000 8%, transparent 76%);
+  opacity: 0.38;
+  content: '';
+  pointer-events: none;
+}
+
+.skill-env::after {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 34%, rgba(3, 6, 18, 0.38));
+  content: '';
+  pointer-events: none;
+}
+
+.skill-env-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: rotateX(var(--env-rx)) rotateY(var(--env-ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.skill-env-hud {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 28%, transparent);
+  border-radius: 999px;
+  background: rgba(5, 8, 19, 0.76);
+  color: color-mix(in srgb, var(--env-a) 62%, #8b93b3);
+  font-size: 5.5px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.skill-env-live {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--env-b);
+  box-shadow: 0 0 6px var(--env-b);
+  animation: envPulse 2.4s ease-in-out infinite;
+}
+
+.skill-env-web,
+.skill-env-data {
+  --env-a: #7ddff0;
+  --env-b: #f0b87a;
+  --env-c: #b59af5;
+}
+
+.skill-env-tools {
+  --env-a: #5fd4d8;
+  --env-b: #b59af5;
+  --env-c: #f0b87a;
+}
+
+.skill-env-design {
+  --env-a: #f0b87a;
+  --env-b: #e8a7c3;
+  --env-c: #b59af5;
+}
+
+.skill-env-ai {
+  --env-a: #c4a8ff;
+  --env-b: #e8a7c3;
+  --env-c: #5fd4d8;
+}
+
+/* Shared primitives */
+
+.env-grid,
+.env-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.env-glow {
+  inset: -22%;
+  background: radial-gradient(
+    40% 44% at calc(var(--env-mx) * 0.4 + 30%) 46%,
+    color-mix(in srgb, var(--env-a) 22%, transparent),
+    transparent 70%
+  );
+  filter: blur(14px);
+  opacity: 0.8;
+}
+
+.env-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.env-window-bar i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--env-a);
+  opacity: 0.75;
+}
+
+.env-window-bar i:nth-child(2) {
+  background: var(--env-b);
+}
+
+.env-window-bar i:nth-child(3) {
+  background: var(--env-c);
+}
+
+.env-window-label {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 5px;
+  letter-spacing: 0.08em;
+}
+
+.env-token {
+  position: absolute;
+  z-index: 4;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 40%, transparent);
+  border-radius: 5px;
+  background: rgba(7, 10, 22, 0.84);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: color-mix(in srgb, var(--env-a) 84%, #fff);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: translateZ(40px);
+  animation: envFloat 6s ease-in-out infinite;
+}
+
+.env-token-a {
+  top: 14%;
+  right: 8%;
+}
+
+.env-token-b {
+  right: 15%;
+  bottom: 18%;
+  border-color: color-mix(in srgb, var(--env-b) 42%, transparent);
+  color: color-mix(in srgb, var(--env-b) 84%, #fff);
+  animation-delay: -2.2s;
+}
+
+.env-token-c {
+  top: 46%;
+  left: 4%;
+  animation-delay: -4s;
+}
+
+.env-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--env-b) 26%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.env-orbit-a {
+  top: -34%;
+  right: -16%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: rotateX(68deg) translateZ(-40px);
+  opacity: 0.55;
+}
+
+.env-orbit-b {
+  bottom: -46%;
+  left: -12%;
+  width: 54%;
+  aspect-ratio: 1;
+  transform: rotateX(72deg) translateZ(-52px);
+  opacity: 0.32;
+  animation: envSpin 22s linear infinite;
+}
+
+/* Code scene */
+
+.env-code-window {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  width: 57%;
+  height: 68%;
+  padding: 8px 9px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 32%, transparent);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(33, 24, 58, 0.97), rgba(10, 8, 20, 0.99));
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.52),
+    0 0 22px color-mix(in srgb, var(--env-a) 14%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateZ(26px) rotateY(-10deg);
+  animation: envBob 5.6s ease-in-out infinite;
+}
+
+.env-code-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+}
+
+.env-code-line {
+  display: block;
+  width: var(--w, 48%);
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--tone, var(--env-a)), transparent);
+  opacity: 0.82;
+  transform-origin: left center;
+  animation: envLine 4.6s ease-in-out infinite;
+}
+
+.env-code-line:nth-child(2) {
+  animation-delay: -0.8s;
+}
+
+.env-code-line:nth-child(3) {
+  animation-delay: -1.6s;
+}
+
+.env-code-line:nth-child(4) {
+  animation-delay: -2.4s;
+}
+
+.env-code-line:nth-child(5) {
+  animation-delay: -3.2s;
+}
+
+.w-62 {
+  --w: 62%;
+}
+
+.w-84 {
+  --w: 84%;
+}
+
+.w-48 {
+  --w: 48%;
+}
+
+.w-72 {
+  --w: 72%;
+}
+
+.w-36 {
+  --w: 36%;
+}
+
+.tone-a {
+  --tone: var(--env-a);
+}
+
+.tone-b {
+  --tone: var(--env-b);
+}
+
+.tone-c {
+  --tone: var(--env-c);
+}
+
+.env-caret {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 5px;
+  height: 7px;
+  background: var(--env-b);
+  box-shadow: 0 0 6px var(--env-b);
+  animation: envBlink 1.1s step-end infinite;
+}
+
+/* Web scene */
+
+.env-browser {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 36%, transparent);
+  border-radius: 7px;
+  background: linear-gradient(155deg, rgba(24, 32, 62, 0.96), rgba(9, 14, 30, 0.98));
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.46);
+  transform-style: preserve-3d;
+}
+
+.env-browser-bar {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 5px;
+}
+
+.env-browser-bar i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--env-a);
+  opacity: 0.8;
+}
+
+.env-browser-bar i:nth-child(2) {
+  background: var(--env-b);
+}
+
+.env-browser-bar i:nth-child(3) {
+  background: var(--env-c);
+}
+
+.env-browser-hero {
+  display: block;
+  height: 42%;
+  border-radius: 3px;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--env-a) 32%, transparent), transparent 65%),
+    rgba(255, 255, 255, 0.05);
+}
+
+.env-browser-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.env-browser-row i {
+  flex: 1;
+  height: 13px;
+  border: 1px solid color-mix(in srgb, var(--env-b) 20%, transparent);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.env-browser-back {
+  width: 42%;
+  height: 50%;
+  transform: translate3d(-72%, -52%, -46px) rotateY(16deg) rotateZ(-2deg);
+  opacity: 0.38;
+  animation: envBobSlow 8s ease-in-out infinite;
+}
+
+.env-browser-mid {
+  width: 46%;
+  height: 56%;
+  transform: translate3d(-46%, -50%, -16px) rotateY(9deg);
+  opacity: 0.66;
+  animation: envBobSlow 7s ease-in-out infinite;
+  animation-delay: -1.6s;
+}
+
+.env-browser-front {
+  width: 50%;
+  height: 62%;
+  transform: translate3d(-14%, -46%, 32px) rotateY(-7deg);
+  animation: envBob 6s ease-in-out infinite;
+}
+
+.env-cursor {
+  position: absolute;
+  right: 14%;
+  bottom: 22%;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid color-mix(in srgb, var(--env-c) 90%, #fff);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--env-c) 70%, transparent));
+  transform: rotate(-32deg) translateZ(46px);
+  animation: envCursor 5.5s ease-in-out infinite;
+}
+
+/* Data scene */
+
+.env-db {
+  position: absolute;
+  top: 16%;
+  left: 13%;
+  width: 30%;
+  height: 66%;
+  transform: translateZ(26px) rotateY(-12deg);
+  animation: envBob 5.8s ease-in-out infinite;
+}
+
+.env-db-disc {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  border: 1px solid color-mix(in srgb, var(--env-a) 42%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 40% 24%, color-mix(in srgb, var(--env-b) 28%, transparent), transparent 62%),
+    linear-gradient(180deg, rgba(40, 32, 70, 0.96), rgba(12, 10, 24, 0.98));
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.env-db-disc:nth-child(1) {
+  top: 0;
+  z-index: 3;
+}
+
+.env-db-disc:nth-child(2) {
+  top: 33%;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.env-db-disc:nth-child(3) {
+  top: 66%;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.env-chart {
+  position: absolute;
+  right: 11%;
+  bottom: 18%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 52%;
+  padding: 7px 8px 5px;
+  border: 1px solid color-mix(in srgb, var(--env-b) 32%, transparent);
+  border-radius: 6px;
+  background: rgba(8, 11, 26, 0.86);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.42);
+  transform: translateZ(34px) rotateY(9deg);
+}
+
+.env-chart i {
+  width: 7px;
+  height: var(--bar-h, 50%);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--env-b) 92%, #fff), color-mix(in srgb, var(--env-a) 55%, transparent));
+  transform-origin: bottom center;
+  animation: envBar 3.8s ease-in-out infinite;
+}
+
+.env-chart i:nth-child(2) {
+  animation-delay: -0.9s;
+}
+
+.env-chart i:nth-child(3) {
+  animation-delay: -1.8s;
+}
+
+.env-chart i:nth-child(4) {
+  animation-delay: -2.7s;
+}
+
+.env-table {
+  position: absolute;
+  top: 22%;
+  right: 9%;
+  z-index: 3;
+  display: flex;
+  width: 36%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--env-b) 34%, transparent);
+  border-radius: 6px;
+  background: rgba(8, 11, 26, 0.9);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.44);
+  transform: translateZ(32px) rotateY(9deg);
+  animation: envBob 6s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+.env-table-head {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-bottom: 1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--env-b) 62%, transparent), transparent);
+}
+
+.env-table i {
+  display: block;
+  width: var(--row-w, 70%);
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(196, 210, 240, 0.16);
+  animation: envLine 5s ease-in-out infinite;
+}
+
+.env-table i:nth-child(3) {
+  animation-delay: -1.2s;
+}
+
+.env-table i:nth-child(4) {
+  animation-delay: -2.4s;
+}
+
+/* Analytics scene */
+
+.env-analytics {
+  position: absolute;
+  top: 14%;
+  left: 8%;
+  z-index: 3;
+  width: 56%;
+  height: 54%;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 36%, transparent);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(20, 38, 48, 0.97), rgba(8, 15, 24, 0.99));
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateZ(28px) rotateY(-9deg);
+  animation: envBob 5.6s ease-in-out infinite;
+}
+
+.env-analytics-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: color-mix(in srgb, var(--env-b) 80%, #fff);
+  font-size: 5.5px;
+  letter-spacing: 0.14em;
+}
+
+.env-analytics-head b {
+  font-weight: 600;
+}
+
+.env-analytics-head i {
+  width: 4px;
+  height: 4px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--env-a);
+  opacity: 0.7;
+}
+
+.env-analytics-head i + i {
+  margin-left: 0;
+  background: var(--env-c);
+}
+
+.env-analytics-line {
+  display: block;
+  width: 100%;
+  height: calc(100% - 16px);
+  margin-top: 4px;
+  overflow: visible;
+}
+
+.env-analytics-area {
+  fill: color-mix(in srgb, var(--env-a) 16%, transparent);
+}
+
+.env-analytics-stroke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--env-b) 86%, #fff);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  animation: envDraw 5s ease-in-out infinite;
+}
+
+.env-analytics-line circle {
+  fill: color-mix(in srgb, var(--env-c) 90%, #fff);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--env-c) 70%, transparent));
+  animation: envPulse 3s ease-in-out infinite;
+}
+
+.env-chart-compact {
+  right: 8%;
+  bottom: 12%;
+  height: 38%;
+  transform: translateZ(36px) rotateY(10deg);
+}
+
+/* Prompt scene */
+
+.env-prompt-window {
+  top: 12%;
+  left: 9%;
+  width: 58%;
+  height: 62%;
+}
+
+.env-prompt-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+}
+
+.env-prompt-line {
+  display: block;
+  width: var(--w, 48%);
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--tone, var(--env-a)), transparent);
+  opacity: 0.82;
+  transform-origin: left center;
+  animation: envLine 5.2s ease-in-out infinite;
+}
+
+.env-prompt-line:nth-child(2) {
+  animation-delay: -1.3s;
+}
+
+.env-prompt-line:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+.env-prompt-line:nth-child(4) {
+  animation-delay: -3.9s;
+}
+
+.env-chat {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--env-b) 36%, transparent);
+  border-radius: 8px 8px 8px 2px;
+  background: rgba(9, 13, 28, 0.9);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.44);
+  animation: envFloat 6.2s ease-in-out infinite;
+}
+
+.env-chat i {
+  display: block;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(200, 214, 244, 0.34);
+}
+
+.env-chat i:nth-child(2) {
+  width: 18px;
+}
+
+.env-chat i:nth-child(3) {
+  width: 22px;
+}
+
+.env-chat-a {
+  right: 10%;
+  top: 16%;
+  transform: translateZ(44px) rotateY(-8deg);
+}
+
+.env-chat-b {
+  right: 20%;
+  bottom: 14%;
+  transform: translateZ(52px) rotateY(-6deg) rotateZ(4deg);
+  border-radius: 8px 8px 2px 8px;
+  animation-delay: -3.1s;
+}
+
+/* Tools scene */
+
+.env-terminal {
+  position: absolute;
+  top: 14%;
+  left: 8%;
+  width: 56%;
+  height: 70%;
+  padding: 8px 9px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 34%, transparent);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(15, 34, 44, 0.97), rgba(6, 14, 22, 0.99));
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.5),
+    0 0 20px color-mix(in srgb, var(--env-a) 12%, transparent);
+  transform: translateZ(28px) rotateY(-9deg);
+  animation: envBob 5.4s ease-in-out infinite;
+}
+
+.env-term-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--env-b) 72%, #dfe8ff);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 6px;
+  letter-spacing: 0.03em;
+}
+
+.env-term-line b {
+  color: var(--env-a);
+  font-weight: 500;
+}
+
+.env-term-line.muted {
+  margin-top: 4px;
+  color: rgba(203, 214, 240, 0.42);
+  font-size: 5.5px;
+}
+
+.env-term-caret {
+  display: inline-block;
+  width: 4px;
+  height: 6px;
+  background: var(--env-b);
+  box-shadow: 0 0 5px var(--env-b);
+  animation: envBlink 1.1s step-end infinite;
+}
+
+.env-commit-rail {
+  position: absolute;
+  top: 17%;
+  right: 14%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 9px;
+  border-left: 1px solid color-mix(in srgb, var(--env-b) 34%, transparent);
+  transform: translateZ(38px) rotateY(10deg);
+}
+
+.env-commit-rail i {
+  width: 7px;
+  height: 7px;
+  margin-left: -13px;
+  border: 1px solid color-mix(in srgb, var(--env-b) 70%, transparent);
+  border-radius: 50%;
+  background: rgba(9, 16, 30, 0.96);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--env-b) 45%, transparent);
+  animation: envPulse 2.8s ease-in-out infinite;
+}
+
+.env-commit-rail i:nth-child(2) {
+  animation-delay: -0.7s;
+}
+
+.env-commit-rail i:nth-child(3) {
+  animation-delay: -1.4s;
+}
+
+.env-commit-rail i:nth-child(4) {
+  animation-delay: -2.1s;
+}
+
+/* Design scene */
+
+.env-artboard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 40%, transparent);
+  border-radius: 6px;
+  background: linear-gradient(155deg, rgba(48, 36, 46, 0.94), rgba(18, 12, 22, 0.98));
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.46);
+  transform-style: preserve-3d;
+}
+
+.env-artboard-back {
+  width: 42%;
+  height: 54%;
+  transform: translate3d(-76%, -52%, -44px) rotateY(17deg) rotateZ(2deg);
+  opacity: 0.4;
+  animation: envBobSlow 8s ease-in-out infinite;
+}
+
+.env-artboard-mid {
+  width: 46%;
+  height: 58%;
+  transform: translate3d(-48%, -50%, -14px) rotateY(9deg);
+  opacity: 0.66;
+  animation: envBobSlow 7s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+.env-artboard-front {
+  width: 48%;
+  height: 62%;
+  transform: translate3d(-16%, -47%, 32px) rotateY(-8deg);
+  animation: envBob 6.2s ease-in-out infinite;
+}
+
+.env-wire-header {
+  display: block;
+  width: 58%;
+  height: 7px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--env-b) 60%, transparent), transparent);
+}
+
+.env-wire-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.env-wire-row i {
+  flex: 1;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 22%, transparent);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.env-wire-row.wide i {
+  height: 9px;
+}
+
+.env-swatch {
+  position: absolute;
+  z-index: 4;
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  transform: translateZ(44px);
+  animation: envFloat 6.4s ease-in-out infinite;
+}
+
+.env-swatch-a {
+  right: 11%;
+  bottom: 22%;
+  background: var(--env-a);
+}
+
+.env-swatch-b {
+  right: 20%;
+  bottom: 14%;
+  background: var(--env-b);
+  animation-delay: -2s;
+}
+
+.env-swatch-c {
+  right: 5%;
+  bottom: 12%;
+  background: var(--env-c);
+  animation-delay: -3.6s;
+}
+
+.env-pen-dot {
+  position: absolute;
+  right: 27%;
+  top: 18%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--env-b) 86%, #fff);
+  box-shadow: 0 0 12px var(--env-b);
+  transform: translateZ(50px);
+  animation: envPulse 2.6s ease-in-out infinite;
+}
+
+/* AI scene */
+
+.env-network {
+  position: absolute;
+  inset: 4% 2%;
+  z-index: 2;
+  width: 96%;
+  height: 92%;
+  transform: translateZ(18px);
+  overflow: visible;
+}
+
+.env-network-links path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--env-a) 52%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 4;
+  animation: envDash 9s linear infinite;
+}
+
+.env-network-nodes circle {
+  fill: color-mix(in srgb, var(--env-b) 82%, #fff);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--env-b) 60%, transparent));
+  animation: envPulse 3.4s ease-in-out infinite;
+}
+
+.env-network-nodes circle:nth-child(2n) {
+  fill: color-mix(in srgb, var(--env-a) 84%, #fff);
+  animation-delay: -1.2s;
+}
+
+.env-network-nodes circle:nth-child(3n) {
+  animation-delay: -2.1s;
+}
+
+.env-network-pulse {
+  fill: none !important;
+  stroke: var(--env-b);
+  stroke-width: 1;
+  filter: none !important;
+  opacity: 0.5;
+  animation: envPing 3.2s ease-out infinite !important;
+}
+
+.env-prompt {
+  position: absolute;
+  bottom: 13%;
+  left: 6%;
+  z-index: 4;
+  display: flex;
+  width: 36%;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--env-a) 40%, transparent);
+  border-radius: 7px;
+  background: rgba(7, 10, 22, 0.88);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.44);
+  transform: translateZ(38px);
+}
+
+.env-prompt span {
+  color: color-mix(in srgb, var(--env-a) 80%, #fff);
+  font-size: 5px;
+  letter-spacing: 0.16em;
+}
+
+.env-prompt i {
+  display: block;
+  width: 82%;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--env-b) 55%, transparent), transparent);
+}
+
+.env-prompt i:nth-child(3) {
+  width: 64%;
+}
+
+.env-prompt i:nth-child(4) {
+  width: 44%;
+}
+
+/* Skill card integration */
+
+.skill-card-env {
+  height: 92px;
+  margin: 12px 0 14px;
+}
+
+.dx-skill-env {
+  height: 74px;
+  margin: 10px 0 12px;
+  border-radius: 10px;
+}
+
+.skill-detail-env {
+  height: 180px;
+  margin: 0 0 18px;
+  border-radius: 14px;
+}
+
+.skill-detail-env .skill-env-hud {
+  font-size: 6.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Certificate gallery — floating paper stacks
+   -------------------------------------------------------------------------- */
+
+.cert-grid {
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+.cert-card {
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.cert-sheet-stack {
+  position: absolute;
+  inset: 7px -7px -8px 7px;
+  z-index: -1;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.cert-sheet-stack i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(240, 184, 122, 0.16);
+  border-radius: 11px;
+  background:
+    linear-gradient(160deg, rgba(243, 217, 176, 0.1), rgba(22, 28, 56, 0.9) 52%, rgba(181, 154, 245, 0.07));
+  box-shadow: 0 12px 26px rgba(4, 6, 18, 0.34);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.cert-sheet-stack i:nth-child(1) {
+  opacity: 0.42;
+  transform: translate3d(9px, 10px, -30px) rotate(1.6deg);
+}
+
+.cert-sheet-stack i:nth-child(2) {
+  opacity: 0.58;
+  transform: translate3d(5px, 6px, -18px) rotate(0.9deg);
+}
+
+.cert-sheet-stack i:nth-child(3) {
+  opacity: 0.74;
+  transform: translate3d(2px, 3px, -8px) rotate(0.3deg);
+}
+
+.cert-card:hover .cert-sheet-stack i:nth-child(1) {
+  transform: translate3d(15px, 16px, -26px) rotate(2.6deg);
+}
+
+.cert-card:hover .cert-sheet-stack i:nth-child(2) {
+  transform: translate3d(9px, 10px, -14px) rotate(1.4deg);
+}
+
+.cert-card:hover .cert-sheet-stack i:nth-child(3) {
+  transform: translate3d(4px, 5px, -4px) rotate(0.5deg);
+}
+
+.dx-cert-art {
+  perspective: 760px;
+  transform-style: preserve-3d;
+}
+
+.dx-cert-sheets {
+  position: absolute;
+  top: 15%;
+  right: 6%;
+  bottom: 14%;
+  width: 47%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.dx-cert-sheet {
+  position: absolute;
+  inset: 0;
+  padding: 12% 10%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  background: linear-gradient(158deg, #f6eedc, #dfd2b8 58%, #f2e8d3);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.44),
+    inset 0 0 16px rgba(120, 94, 48, 0.16);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.dx-cert-sheet b {
+  display: block;
+  width: 70%;
+  height: 4px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  background: rgba(48, 36, 26, 0.48);
+}
+
+.dx-cert-sheet b:nth-child(2) {
+  width: 88%;
+}
+
+.dx-cert-sheet b:nth-child(3) {
+  width: 52%;
+}
+
+.dx-cert-sheet em {
+  position: absolute;
+  right: 12%;
+  bottom: 14%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(142, 98, 38, 0.65);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f8dfa4, #b58539);
+  box-shadow:
+    0 0 10px rgba(240, 184, 122, 0.32),
+    inset 0 0 4px rgba(255, 255, 255, 0.4);
+}
+
+.dx-cert-sheet-a {
+  opacity: 0.4;
+  transform: translate3d(10%, -7%, -40px) rotate(-10deg) rotateY(6deg);
+}
+
+.dx-cert-sheet-b {
+  opacity: 0.68;
+  transform: translate3d(5%, -3%, -18px) rotate(-5deg) rotateY(3deg);
+}
+
+.dx-cert-sheet-c {
+  transform: translate3d(0, 2%, 18px) rotate(2deg);
+  animation: certFloat 7.4s ease-in-out infinite;
+}
+
+.dx-cert-card:hover .dx-cert-sheet-a {
+  opacity: 0.55;
+  transform: translate3d(14%, -10%, -34px) rotate(-13deg) rotateY(8deg);
+}
+
+.dx-cert-card:hover .dx-cert-sheet-b {
+  opacity: 0.82;
+  transform: translate3d(8%, -5%, -12px) rotate(-7deg) rotateY(4deg);
+}
+
+.dx-cert-card:hover .dx-cert-sheet-c {
+  transform: translate3d(-2%, 0, 28px) rotate(-1deg) scale(1.03);
+}
+
+.dx-cert-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(225deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 62%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Certificate preview — paper stack + page-opening animation
+   -------------------------------------------------------------------------- */
+
+.cert-paper-stage {
+  position: relative;
+  padding: 18px 18px 26px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(240, 184, 122, 0.09), transparent 56%),
+    radial-gradient(ellipse at 20% 100%, rgba(181, 154, 245, 0.08), transparent 55%),
+    #07050d;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.cert-paper-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 72%;
+  height: 26px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.72), transparent 70%);
+  filter: blur(7px);
+  transform: translateX(-50%);
+}
+
+.cert-paper-under {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: linear-gradient(158deg, #efe6d4, #c9bda6);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
+.cert-paper-under-a {
+  inset: 30px 26px 20px;
+  opacity: 0.42;
+  transform: translateZ(-22px) rotate(-1.3deg);
+}
+
+.cert-paper-under-b {
+  inset: 24px 22px 23px;
+  opacity: 0.66;
+  transform: translateZ(-10px) rotate(0.8deg);
+}
+
+.cert-paper {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 28px 62px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform-style: preserve-3d;
+  transform-origin: top center;
+}
+
+.cert-paper.is-record {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  box-shadow: none;
+}
+
+.cert-paper-stage .doc-frame {
+  height: min(56dvh, 540px);
+}
+
+.cert-paper-stage.is-record {
+  padding: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive tuning
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .skill-card-env {
+    height: 86px;
+  }
+
+  .dx-skill-env {
+    height: 70px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skill-card-env {
+    height: 82px;
+    margin: 10px 0 12px;
+  }
+
+  .dx-skill-env {
+    height: 66px;
+  }
+
+  .skill-detail-env {
+    height: 140px;
+  }
+
+  .cert-paper-stage {
+    padding: 12px 12px 20px;
+  }
+
+  .cert-paper-stage .doc-frame {
+    height: min(48dvh, 420px);
+  }
+
+  .dx-cert-sheet em {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dx-cert-sheets {
+    right: 5%;
+    width: 49%;
+  }
+}
+
+@media (max-width: 420px) {
+  .skill-detail-env {
+    height: 118px;
+  }
+
+  .skill-env-hud {
+    font-size: 5px;
+  }
+
+  .dx-cert-sheets {
+    width: 52%;
+  }
+}
+
+/* A skill scene only animates while it is on screen. */
+.skill-env.is-paused,
+.skill-env.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-env,
+  .skill-env *,
+  .skill-env-inner,
+  .cert-sheet-stack i,
+  .dx-cert-sheet {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+
+  .env-code-window,
+  .env-code-line,
+  .env-caret,
+  .env-token,
+  .env-browser-back,
+  .env-browser-mid,
+  .env-browser-front,
+  .env-cursor,
+  .env-db,
+  .env-table,
+  .env-table i,
+  .env-chart i,
+  .env-analytics,
+  .env-analytics-stroke,
+  .env-analytics-line circle,
+  .env-prompt-line,
+  .env-chat,
+  .env-terminal,
+  .env-term-caret,
+  .env-commit-rail i,
+  .env-artboard-back,
+  .env-artboard-mid,
+  .env-artboard-front,
+  .env-swatch,
+  .env-pen-dot,
+  .env-orbit-b,
+  .env-network-links path,
+  .env-network-nodes circle,
+  .env-network-pulse,
+  .skill-env-live,
+  .dx-cert-sheet-c {
+    animation: none !important;
+  }
+
+  .cert-paper {
+    transform: none !important;
+  }
+}
+
+@keyframes envBob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes envBobSlow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes envFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes envLine {
+  0%,
+  100% {
+    transform: scaleX(0.86);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes envBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes envPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes envBar {
+  0%,
+  100% {
+    transform: scaleY(0.82);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes envCursor {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: -8px -4px;
+  }
+  60% {
+    translate: -3px 4px;
+  }
+}
+
+@keyframes envSpin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes envDash {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes envDraw {
+  0% {
+    stroke-dashoffset: 140;
+    opacity: 0.3;
+  }
+  45%,
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -140;
+    opacity: 0.3;
+  }
+}
+
+@keyframes envPing {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.6);
+    transform-origin: 104px 60px;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+    transform-origin: 104px 60px;
+  }
+}
+
+@keyframes certFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}

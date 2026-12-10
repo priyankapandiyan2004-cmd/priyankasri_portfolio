@@ -1,4 +1,4 @@
-import { profile } from './portfolio.js'
+import { certifications, profile } from './portfolio.js'
 
 export const entrance = {
   name: 'Priyanka Sri Soundrapandiyan',
@@ -14,7 +14,7 @@ export const doors = [
     id: 'projects',
     index: '01',
     label: 'MY PROJECTS',
-    short: 'Four builds',
+    short: 'Five builds',
     icon: 'projects',
     tone: 'violet',
     accent: '#c4a8ff',
@@ -64,6 +64,16 @@ export const doors = [
           demo: null,
           glyph: 'scanSearch',
           tag: 'AI · Hiring',
+        },
+        {
+          title: 'Job Simulation & Interview Training Portal',
+          subtitle: 'Four-round placement trainer',
+          summary:
+            'A four-round placement trainer where students practise aptitude, programming, a technical interview and a Maya-led HR interview, then review scored results and attempt history.',
+          tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'JWT'],
+          demo: null,
+          glyph: 'portal',
+          tag: 'Full-stack · Career training',
         },
       ],
     },
@@ -138,7 +148,7 @@ export const doors = [
     id: 'certifications',
     index: '03',
     label: 'CERTIFICATIONS',
-    short: 'Seven credentials',
+    short: 'Sixteen credentials',
     icon: 'certifications',
     tone: 'gold',
     accent: '#f3d9b0',
@@ -146,53 +156,10 @@ export const doors = [
     eyebrow: 'Door 03 / Credentials',
     contentTitle: 'Certifications',
     contentIntro:
-      'Courses, simulations and internships that shaped how I work. Original certificate files open directly where they are available.',
+      'Sixteen courses, simulations, workshops and internships that shaped how I work — every original certificate page is included.',
     panel: {
-      note: 'Two original certificate PDFs are included in this portfolio. The remaining five records have no uploaded file yet and are shown as records only — no certificate has been recreated or invented.',
-      certifications: [
-        {
-          title: 'Deloitte Data Analytics Job Simulation',
-          issuer: 'Deloitte · Forage',
-          icon: 'chart',
-          file: 'certificates/deloitte-data-analytics.pdf',
-        },
-        {
-          title: 'Data Labeling',
-          issuer: 'Forage',
-          icon: 'tag',
-          file: 'certificates/forage-data-labeling.pdf',
-        },
-        {
-          title: 'Idea Pitching',
-          issuer: "Web Scintillators '25 · Holy Cross College",
-          icon: 'award',
-          file: null,
-        },
-        {
-          title: 'Domestic IT Helpdesk Attendant',
-          issuer: 'PMKVY · SSC/Q0110',
-          icon: 'monitor',
-          file: null,
-        },
-        {
-          title: 'Introduction to MongoDB',
-          issuer: 'MongoDB Certified',
-          icon: 'database',
-          file: null,
-        },
-        {
-          title: 'Next-Gen AI Seminar',
-          issuer: 'Holy Cross College, 2025',
-          icon: 'sparkles',
-          file: null,
-        },
-        {
-          title: 'Digital Innovation Summit',
-          issuer: 'Holy Cross College, 2025',
-          icon: 'graduationCap',
-          file: null,
-        },
-      ],
+      note: 'All 16 certificate pages come from one combined source PDF. Each card shows the original scanned page, not a recreated or generated certificate.',
+      certifications,
     },
   },
   {

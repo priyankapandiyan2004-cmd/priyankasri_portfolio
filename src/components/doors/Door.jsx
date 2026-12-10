@@ -86,7 +86,7 @@ export default function Door({ door, index, isActive, dimmed, onOpen, reduced })
         onPointerLeave={onPointerLeave}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
-        aria-label={`Open the ${door.label.toLowerCase()} door`}
+        aria-label={`Open the ${door.label.toLowerCase().replace(/^my\s+/, '')} door`}
         aria-expanded={isActive}
         aria-controls={`door-panel-${door.id}`}
       >
@@ -106,18 +106,29 @@ export default function Door({ door, index, isActive, dimmed, onOpen, reduced })
           </span>
 
           <span className="door-leaf">
-            <span className="door-leaf-sheen" />
-            <span className="door-leaf-number mono">{door.index}</span>
-            <span className="door-emblem">
-              <Icon name={door.icon} size={25} strokeWidth={1.5} />
+            <span className="door-leaf-face">
+              <span className="door-leaf-sheen" />
+              <span className="door-leaf-number mono">{door.index}</span>
+              <span className="door-emblem">
+                <Icon name={door.icon} size={25} strokeWidth={1.5} />
+              </span>
+              <span className="door-leaf-title mono">{door.label}</span>
+              <span className="door-groove door-groove-a" />
+              <span className="door-groove door-groove-b" />
+              <span className="door-handle">
+                <span />
+              </span>
+              <span className="door-leaf-edge" />
             </span>
-            <span className="door-leaf-title mono">{door.label}</span>
-            <span className="door-groove door-groove-a" />
-            <span className="door-groove door-groove-b" />
-            <span className="door-handle">
-              <span />
+
+            <span className="door-leaf-back" aria-hidden="true">
+              <span className="door-leaf-back-panel" />
+              <span className="door-leaf-back-glow" />
             </span>
-            <span className="door-leaf-edge" />
+            <span className="door-leaf-rim door-leaf-rim-right" aria-hidden="true" />
+            <span className="door-leaf-rim door-leaf-rim-top" aria-hidden="true" />
+            <span className="door-leaf-rim door-leaf-rim-bottom" aria-hidden="true" />
+            <span className="door-leaf-rim door-leaf-rim-left" aria-hidden="true" />
           </span>
 
           <span className="door-beam" aria-hidden="true" />

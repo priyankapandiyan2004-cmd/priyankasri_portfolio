@@ -2,8 +2,27 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, FileText, X } from 'lucide-react'
 import ResearchScene from './ResearchScene.jsx'
+import SceneStage from './SceneStage.jsx'
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+
+const LAYERS = {
+  'skin-risk': [
+    { label: 'SENSOR DATA', pos: 'tl', z: 56 },
+    { label: 'XAI · SHAP', pos: 'tr', z: 42 },
+    { label: 'RISK LEVELS', pos: 'br', z: 30 },
+  ],
+  'fire-detection': [
+    { label: 'TEMP + SMOKE', pos: 'tl', z: 56 },
+    { label: 'EDGE ALERT', pos: 'tr', z: 42 },
+    { label: 'DASHBOARD', pos: 'br', z: 30 },
+  ],
+  'healthcare-ai': [
+    { label: 'PATIENT DATA', pos: 'tl', z: 56 },
+    { label: 'AI ASSIST', pos: 'tr', z: 42 },
+    { label: 'CLINICIAN DECIDES', pos: 'br', z: 30 },
+  ],
+}
 
 const OBJECTIVES = {
   'skin-risk':
@@ -68,8 +87,8 @@ export default function ResearchShowcase({ work, research, onClose }) {
 
       <motion.div
         className={`doc-modal-card is-wide research-showcase-card is-${work.tone || 'violet'}`}
-        initial={{ opacity: 0, y: 38, scale: 0.96, rotateX: 4 }}
-        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+        initial={{ opacity: 0, y: 38, scale: 0.96, rotateX: 6, rotateY: 3 }}
+        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0, rotateY: 0 }}
         exit={{ opacity: 0, y: 24, scale: 0.97 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -85,10 +104,15 @@ export default function ResearchShowcase({ work, research, onClose }) {
         </header>
 
         <div className="showcase-body research-showcase-body">
-          <div className="showcase-visual research-showcase-visual">
+          <SceneStage
+            className="showcase-visual research-showcase-visual"
+            variant="research"
+            accent={work.tone === 'teal' ? '#5fd4d8' : work.tone === 'pink' ? '#e8a7c3' : '#b59af5'}
+            tag={work.badge}
+            layers={LAYERS[work.id] || []}
+          >
             <ResearchScene kind={work.id} />
-            <span className="showcase-visual-tag mono">{work.badge}</span>
-          </div>
+          </SceneStage>
 
           <div className="showcase-info">
             <span className="showcase-kicker mono">OBJECTIVE</span>

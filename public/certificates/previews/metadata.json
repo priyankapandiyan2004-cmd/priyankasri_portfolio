@@ -1,0 +1,210 @@
+[
+  {
+    "page": 1,
+    "file": "certificate-01.jpg",
+    "width": 1600,
+    "height": 1121,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 2,
+    "file": "certificate-02.jpg",
+    "width": 1600,
+    "height": 1235,
+    "rotated": false,
+    "crop": {
+      "left": 111,
+      "top": 0,
+      "right": 121,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 3,
+    "file": "certificate-03.jpg",
+    "width": 1600,
+    "height": 1121,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 4,
+    "file": "certificate-04.jpg",
+    "width": 1600,
+    "height": 1135,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 5,
+    "file": "certificate-05.jpg",
+    "width": 1600,
+    "height": 1133,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 6,
+    "file": "certificate-06.jpg",
+    "width": 1600,
+    "height": 1130,
+    "rotated": false,
+    "crop": {
+      "left": 38,
+      "top": 27,
+      "right": 33,
+      "bottom": 89
+    }
+  },
+  {
+    "page": 7,
+    "file": "certificate-07.jpg",
+    "width": 1600,
+    "height": 1137,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 8,
+    "file": "certificate-08.jpg",
+    "width": 1600,
+    "height": 1254,
+    "rotated": false,
+    "crop": {
+      "left": 20,
+      "top": 0,
+      "right": 192,
+      "bottom": 130
+    }
+  },
+  {
+    "page": 9,
+    "file": "certificate-09.jpg",
+    "width": 1600,
+    "height": 1135,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 10,
+    "file": "certificate-10.jpg",
+    "width": 1600,
+    "height": 1115,
+    "rotated": false,
+    "crop": {
+      "left": 33,
+      "top": 355,
+      "right": 32,
+      "bottom": 544
+    }
+  },
+  {
+    "page": 11,
+    "file": "certificate-11.jpg",
+    "width": 1600,
+    "height": 921,
+    "rotated": true,
+    "crop": {
+      "left": 0,
+      "top": 66,
+      "right": 0,
+      "bottom": 113
+    }
+  },
+  {
+    "page": 12,
+    "file": "certificate-12.jpg",
+    "width": 1600,
+    "height": 1177,
+    "rotated": true,
+    "crop": {
+      "left": 22,
+      "top": 0,
+      "right": 22,
+      "bottom": 0
+    }
+  },
+  {
+    "page": 13,
+    "file": "certificate-13.jpg",
+    "width": 1600,
+    "height": 1058,
+    "rotated": true,
+    "crop": {
+      "left": 25,
+      "top": 30,
+      "right": 97,
+      "bottom": 103
+    }
+  },
+  {
+    "page": 14,
+    "file": "certificate-14.jpg",
+    "width": 1166,
+    "height": 1600,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 30,
+      "right": 0,
+      "bottom": 12
+    }
+  },
+  {
+    "page": 15,
+    "file": "certificate-15.jpg",
+    "width": 1131,
+    "height": 1600,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 334,
+      "right": 0,
+      "bottom": 331
+    }
+  },
+  {
+    "page": 16,
+    "file": "certificate-16.jpg",
+    "width": 1600,
+    "height": 1126,
+    "rotated": false,
+    "crop": {
+      "left": 0,
+      "top": 607,
+      "right": 0,
+      "bottom": 605
+    }
+  }
+]

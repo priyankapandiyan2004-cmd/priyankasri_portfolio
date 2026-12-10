@@ -8,6 +8,11 @@ import ContactPopup from '../ContactPopup.jsx'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 import '../../styles/doors.css'
 
+const HISTORY_KEY = 'doorExperience'
+const HISTORY_ENTRANCE = 'entrance'
+const HISTORY_HALL = 'hall'
+const HISTORY_DOOR = 'door'
+
 export default function DoorExperience() {
   const [phase, setPhase] = useState('entrance')
   const [activeDoor, setActiveDoor] = useState(null)
@@ -16,6 +21,30 @@ export default function DoorExperience() {
   const rootRef = useRef(null)
   const returnFocusRef = useRef(null)
   const reduced = useReducedMotion()
+
+  // The entrance is always the first screen — a refresh starts here again.
+  useEffect(() => {
+    window.history.replaceState({ [HISTORY_KEY]: HISTORY_ENTRANCE }, '')
+
+    const onPop = (event) => {
+      const next = event.state?.[HISTORY_KEY]
+      if (next === HISTORY_DOOR) {
+        setPhase('hall')
+        return
+      }
+      if (next === HISTORY_HALL) {
+        setPhase('hall')
+        setActiveDoor(null)
+        return
+      }
+      setPhase('entrance')
+      setActiveDoor(null)
+      setContactOpen(false)
+    }
+
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   useEffect(() => {
     if (dismissed) return undefined
@@ -27,14 +56,17 @@ export default function DoorExperience() {
   }, [dismissed])
 
   useEffect(() => {
-    const openContact = () => {
-      setDismissed(false)
-      setPhase('hall')
+    // The classic Contact section links back to the doors. Send people to the
+    // entrance so the first-door flow is never bypassed.
+    const openExperience = () => {
+      setPhase('entrance')
       setActiveDoor(null)
-      setContactOpen(true)
+      setDismissed(false)
+      setContactOpen(false)
+      window.history.replaceState({ [HISTORY_KEY]: HISTORY_ENTRANCE }, '')
     }
-    window.addEventListener('open-door-experience', openContact)
-    return () => window.removeEventListener('open-door-experience', openContact)
+    window.addEventListener('open-door-experience', openExperience)
+    return () => window.removeEventListener('open-door-experience', openExperience)
   }, [])
 
   useEffect(() => {
@@ -46,14 +78,14 @@ export default function DoorExperience() {
         return
       }
       if (activeDoor) {
-        setActiveDoor(null)
+        closeDoor()
         return
       }
-      if (phase === 'hall') setPhase('entrance')
+      if (phase === 'hall') backToEntrance()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [dismissed, contactOpen, activeDoor, phase])
+  })
 
   useEffect(() => {
     if (dismissed) return undefined
@@ -84,33 +116,66 @@ export default function DoorExperience() {
 
   const openDoor = (door) => {
     returnFocusRef.current = document.activeElement
+    window.history.pushState({ [HISTORY_KEY]: HISTORY_DOOR }, '')
     setActiveDoor(door)
   }
 
   const closeDoor = () => {
-    setActiveDoor(null)
-    window.setTimeout(() => returnFocusRef.current?.focus?.(), 360)
+    if (window.history.state?.[HISTORY_KEY] === HISTORY_DOOR) {
+      window.history.back()
+    } else {
+      setActiveDoor(null)
+    }
+    window.setTimeout(() => returnFocusRef.current?.focus?.(), 380)
   }
 
   const enterWorld = () => {
+    if (window.history.state?.[HISTORY_KEY] === HISTORY_HALL) {
+      window.history.replaceState({ [HISTORY_KEY]: HISTORY_HALL }, '')
+    } else {
+      window.history.pushState({ [HISTORY_KEY]: HISTORY_HALL }, '')
+    }
     setPhase('hall')
+    setActiveDoor(null)
+  }
+
+  const showEntrance = () => {
+    window.history.replaceState({ [HISTORY_KEY]: HISTORY_ENTRANCE }, '')
+    setPhase('entrance')
+    setActiveDoor(null)
+    setContactOpen(false)
+    setDismissed(false)
+  }
+
+  const backToEntrance = () => {
+    if (window.history.state?.[HISTORY_KEY] === HISTORY_HALL) {
+      window.history.back()
+    } else {
+      setPhase('entrance')
+    }
     setActiveDoor(null)
   }
 
   const exitExperience = () => {
     setActiveDoor(null)
     setContactOpen(false)
+    setPhase('entrance')
     setDismissed(true)
+    window.history.replaceState({ [HISTORY_KEY]: HISTORY_ENTRANCE }, '')
   }
 
   if (dismissed) {
     return (
-      <button type="button" className="door-launcher" onClick={() => setDismissed(false)}>
+      <button
+        type="button"
+        className="door-launcher"
+        onClick={showEntrance}
+      >
         <span className="door-launcher-icon">
           <DoorOpen size={16} />
         </span>
         <span className="door-launcher-label">
-          <span className="mono">{phase === 'hall' ? 'RETURN TO' : 'OPEN'}</span>
+          <span className="mono">OPEN</span>
           <strong>3D Door Experience</strong>
         </span>
       </button>
@@ -127,18 +192,13 @@ export default function DoorExperience() {
     >
       <AnimatePresence initial={false} mode="sync">
         {phase === 'entrance' ? (
-          <Entrance
-            key="entrance"
-            onEnter={enterWorld}
-            onSkip={enterWorld}
-            onClassic={exitExperience}
-          />
+          <Entrance key="entrance" onEnter={enterWorld} />
         ) : (
           <DoorHall
             key="hall"
             activeDoor={activeDoor}
             onOpen={openDoor}
-            onBack={() => setPhase('entrance')}
+            onBack={backToEntrance}
             onContact={() => {
               setActiveDoor(null)
               setContactOpen(true)

@@ -4,6 +4,7 @@ import { ArrowUpRight, BarChart3, Code2, Globe2, PenTool, Sparkles, Wrench } fro
 import SectionHead, { Reveal } from './SectionHead.jsx'
 import TiltCard from './TiltCard.jsx'
 import SkillDetail from './showcase/SkillDetail.jsx'
+import SkillEnvironment from './showcase/SkillEnvironment.jsx'
 import { skillGroups } from '../data/portfolio.js'
 import { getGroupInfo } from '../data/skillDetails.js'
 
@@ -54,6 +55,7 @@ export default function Skills() {
                   </span>
                   <span className="skill-index mono">{String(index + 1).padStart(2, '0')}</span>
                 </div>
+                <SkillEnvironment title={group.title} icon={group.icon} className="skill-card-env" />
                 <h3>{group.title}</h3>
                 <p className="skill-blurb">{info.blurb}</p>
                 <div className="skill-tags">
